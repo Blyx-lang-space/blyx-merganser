@@ -1,0 +1,50 @@
+use drawdepth;
+use underwater;
+
+fn merganser_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn merganser_positive(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value > 0.0 && value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn merganser_compute(equity: vector, depth_limit: f64, duration_limit: f64) -> vector {
+    let depth = drawdepth_deepest(equity);
+    let time = underwater_duration(equity);
+    if len(depth) == 0 || len(time) == 0 {
+        return [];
+    }
+    let mut flag = 0;
+    if at(depth, 0) > depth_limit || at(time, 0) > duration_limit {
+        flag = 1;
+    }
+    [at(depth, 0), at(depth, 1), at(depth, 2), at(time, 0), flag]
+}
+
+// Report drawdown depth and time below the running peak for a historical series.
+// Returns [deepest fractional loss, peak index, trough index, longest underwater spell, limit breached]. Durations count observations, not calendar days.
+pub fn merganser_report(equity: vector, depth_limit: f64, duration_limit: f64) -> vector {
+    if !merganser_positive(equity) { return []; }
+    if !(depth_limit >= 0.0 && depth_limit <= 1.0) { return []; }
+    if !(duration_limit >= 0.0 && duration_limit <= 9007199254740991.0 && duration_limit % 1.0 == 0.0) { return []; }
+    let result = merganser_compute(equity, depth_limit, duration_limit);
+    if !merganser_finite(result) { return []; }
+    result
+}

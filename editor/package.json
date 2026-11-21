@@ -1,0 +1,57 @@
+{
+  "name": "blyx-merganser",
+  "displayName": "Blyx Merganser",
+  "description": "Report drawdown depth and time below the running peak for a historical series.",
+  "version": "0.1.0",
+  "publisher": "RahulChaube",
+  "license": "(MIT OR Apache-2.0)",
+  "icon": "logo.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "blyx",
+    "merganser",
+    "framework"
+  ],
+  "homepage": "https://www.blyx-lang.space/packages/merganser",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-merganser.git",
+    "directory": "editor"
+  },
+  "bugs": {
+    "url": "https://github.com/Rahulchaube1/blyx-merganser/issues"
+  },
+  "extensionDependencies": [
+    "RahulChaube.blyx-language"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets/framework.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "merganser.start",
+        "title": "Get started with Merganser",
+        "description": "Report drawdown depth and time below the running peak for a historical series.",
+        "steps": [
+          {
+            "id": "run",
+            "title": "Run the Merganser example",
+            "description": "Create an empty .blyx file, insert blyx-merganser-demo and choose **Blyx: Run File**.\n[Open the documentation](https://www.blyx-lang.space/packages/merganser)",
+            "media": {
+              "markdown": "walkthrough.md"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+fn underwater_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn underwater_positive(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value > 0.0 && value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn underwater_compute(equity: vector) -> vector {
+    if len(equity) == 0 {
+        return [];
+    }
+    let mut high = at(equity, 0);
+    let mut run = 0;
+    let mut longest = 0;
+    let mut recover = 0;
+    let mut i = 1;
+    while i < len(equity) {
+        let x = at(equity, i);
+        if x >= high {
+            run = 0;
+            high = x;
+            recover = i;
+        } else {
+            run += 1;
+            if run > longest {
+                longest = run;
+            }
+        }
+        i += 1;
+    }
+    [longest, run, recover]
+}
+
+// Measure how long an equity series stayed below its running peak.
+// Returns [longest consecutive underwater observations, current run, last recovered index]. A return exactly to the prior peak ends a run.
+pub fn underwater_duration(equity: vector) -> vector {
+    if !underwater_positive(equity) { return []; }
+    let result = underwater_compute(equity);
+    if !underwater_finite(result) { return []; }
+    result
+}

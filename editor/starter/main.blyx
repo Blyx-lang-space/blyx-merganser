@@ -1,0 +1,14 @@
+use vendor::merganser::merganser;
+
+fn main() {
+    let equity = [100, 80, 75, 100];
+    let depth_limit = 0.25;
+    let duration_limit = 1.0;
+    let result = merganser_report(equity, depth_limit, duration_limit);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}

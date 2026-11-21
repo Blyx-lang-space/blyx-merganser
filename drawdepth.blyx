@@ -1,0 +1,60 @@
+fn drawdepth_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn drawdepth_positive(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value > 0.0 && value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn drawdepth_compute(equity: vector) -> vector {
+    if len(equity) == 0 {
+        return [];
+    }
+    let mut high = at(equity, 0);
+    let mut peak = 0;
+    let mut best = 0.0;
+    let mut start = 0;
+    let mut bottom = 0;
+    let mut i = 1;
+    while i < len(equity) {
+        let x = at(equity, i);
+        if x >= high {
+            high = x;
+            peak = i;
+        } else {
+            let depth = 1.0 - x / high;
+            if depth > best {
+                best = depth;
+                start = peak;
+                bottom = i;
+            }
+        }
+        i += 1;
+    }
+    [best, start, bottom]
+}
+
+// Measure the deepest historical peak-to-trough equity decline.
+// Returns [maximum fractional drawdown, peak index, trough index]. Uses the first trough at the maximum and the most recent equal peak.
+pub fn drawdepth_deepest(equity: vector) -> vector {
+    if !drawdepth_positive(equity) { return []; }
+    let result = drawdepth_compute(equity);
+    if !drawdepth_finite(result) { return []; }
+    result
+}

@@ -1,0 +1,94 @@
+<img src="assets/logo.png" width="112" height="112" alt="Merganser logo">
+
+# Merganser
+
+Report drawdown depth and time below the running peak for a historical series. This Blyx workflow framework is part of the financial data analysis collection.
+
+A recovered account can finish near its starting value while hiding a long underwater spell. Keep depth and duration visible together. [QuantConnect, backtest reports](https://www.quantconnect.com/docs/v2/lean-cli/reports)
+
+## Install and run
+
+Install [Blyx 0.2.1](https://www.blyx-lang.space/download) with a Rust toolchain and host linker for native builds.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-merganser.git
+cd blyx-merganser
+blyxc native-run example.blyx
+blyxc native-run tests.blyx
+```
+
+[Run the editable browser example](https://www.blyx-lang.space/play?example=package-merganser) · [Package page](https://www.blyx-lang.space/packages/merganser) · [Handbook](https://doc.blyx-lang.space/guide/merganser)
+
+## Import the module
+
+Run this in the directory containing your application's entry file.
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/Rahulchaube1/blyx-merganser.git vendor/merganser
+```
+
+```blyx
+use vendor::merganser::merganser;
+
+fn main() {
+    let equity = [100, 80, 75, 100];
+    let depth_limit = 0.25;
+    let duration_limit = 1.0;
+    let result = merganser_report(equity, depth_limit, duration_limit);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
+```
+
+Expected output
+
+```text
+0.25
+0
+2
+2
+1
+```
+
+## API
+
+`merganser_report(equity, depth_limit, duration_limit)`
+
+Returns [deepest fractional loss, peak index, trough index, longest underwater spell, limit breached]. Durations count observations, not calendar days. Invalid arguments and nonfinite results return an empty vector. Integers carried in numeric vectors use the exact range from −(2^53−1) to 2^53−1.
+
+| Argument | Domain |
+| --- | --- |
+| equity | Vector of values, each a positive finite number |
+| depth_limit | A probability in [0,1] |
+| duration_limit | A nonnegative exact integer |
+
+## Run the command-line project
+
+Run the example with your own numbers. Vector arguments accept up to 16 comma-separated entries; use `[]` for an empty vector. The imported API accepts longer vectors. Invalid arguments return a nonzero exit status.
+
+```sh
+blyxc native-run project.blyx -- "100,80,75,100" 0.25 1
+```
+
+## Libraries
+
+- [DrawDepth](https://github.com/Rahulchaube1/blyx-drawdepth/tree/v0.1.0) — Measure the deepest historical peak-to-trough equity decline.
+- [UnderWater](https://github.com/Rahulchaube1/blyx-underwater/tree/v0.1.0) — Measure how long an equity series stayed below its running peak.
+
+This release includes identical copies of both library modules so a tagged clone can build offline.
+
+## Verification and contributions
+
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-merganser/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+
+## Connect with Rahul Chaube
+
+[Portfolio](https://www.rahulchaube1.com/) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Hugging Face](https://huggingface.co/oncody) · [X](https://x.com/RahulChaube_) · [EverestQ](https://www.everestqai.com/) · [Contact](https://www.rahulchaube1.com/contact)
+
+[Blyx website](https://www.blyx-lang.space/) · [BlyxTorch](https://www.blyx-lang.space/packages/blyxtorch) · [Handbook](https://doc.blyx-lang.space/) · [Community](https://www.blyx-lang.space/community)
+
+Support Rahul’s open-source work through [GitHub Sponsors](https://github.com/sponsors/Rahulchaube1) or [Buy Me a Coffee](https://buymeacoffee.com/rahulchaube).

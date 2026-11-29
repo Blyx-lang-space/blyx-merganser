@@ -6,6 +6,9 @@ Report drawdown depth and time below the running peak for a historical series. T
 
 A recovered account can finish near its starting value while hiding a long underwater spell. Keep depth and duration visible together. [QuantConnect, backtest reports](https://www.quantconnect.com/docs/v2/lean-cli/reports)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-merganser](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-merganser.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-merganser)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-merganser** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-merganser-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/merganser#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-merganser-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-merganser-starter-0.1.0.zip)

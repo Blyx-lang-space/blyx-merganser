@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(merganser_batch_header());
+    println!(merganser_batch_record("100,80,75,100\t0.25\t1.0"));
+    println!(merganser_batch_record("4,2,4\t0.5\t1.0"));
+}

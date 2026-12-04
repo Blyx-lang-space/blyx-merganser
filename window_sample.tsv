@@ -1,0 +1,3 @@
+trace_id	duration_limit	depth_limit	equity
+request-42	1.0	0.25	100,80,75,100
+request-42	1.0	0.5	4,2,4

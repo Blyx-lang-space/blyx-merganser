@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = merganser_bind_columns("trace_id\tduration_limit\tdepth_limit\tequity");
+    let result = merganser_bound_record(binding, "request-42\t1.0\t0.25\t100,80,75,100");
+    println!("Bound result");
+    println!(result);
+}

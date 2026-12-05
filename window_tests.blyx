@@ -19,4 +19,12 @@ fn main() {
     if args_len(merganser_bind_columns("trace_id")) != 0 { process_exit(4); }
     if at(merganser_bound_record(binding, "too short"), 0) != -1.0 { process_exit(5); }
     if at(merganser_bound_record(args_new(), ""), 0) != -1.0 { process_exit(6); }
+
+    let exported = merganser_bind_columns("﻿equity\tdepth_limit\tduration_limit");
+    let clean = merganser_bind_columns("equity\tdepth_limit\tduration_limit");
+    if args_len(exported) == 0 || args_join(exported, "|") != args_join(clean, "|") { process_exit(41); }
+    let marked_row = merganser_bound_record(exported, "100,80,75,100\t0.25\t1.0");
+    if len(marked_row) == 0 || at(marked_row, 0) != 0.0 { process_exit(42); }
+    if args_len(merganser_bind_columns("equity\t﻿depth_limit\tduration_limit")) != 0 { process_exit(43); }
+    if args_len(merganser_bind_columns("﻿﻿equity\tdepth_limit\tduration_limit")) != 0 { process_exit(44); }
 }
